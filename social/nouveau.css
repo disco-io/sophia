@@ -1,40 +1,29 @@
-.sv-head {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
+.nv-banner.hi {
     padding: 40px 20px 46px;
 }
 
-.sv-head h1 {
-    margin: 0;
-    font-family: 'SnellRoundhand Script';
-    font-weight: normal;
+.nv-banner.hi h1 {
     font-size: clamp(44px, 8vw, 66px);
-    color: #e6a3a3;
+    color: var(--rose);
 }
 
-.sv-head svg {
-    width: 130px;
-    height: 36px;
-}
-
-.sv-head svg.flip {
-    transform: scaleX(-1);
+.socials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 50px;
+    justify-items: center;
+    max-width: 500px;
+    margin: 0 auto;
 }
 
 .socials-grid a img {
+    width: auto;
+    height: 65px;
+    cursor: pointer;
     transition: transform .35s cubic-bezier(.3, 1.6, .5, 1), filter .35s ease;
 }
 
 .socials-grid a img:hover {
     transform: translateY(-6px) scale(1.2);
-    opacity: 1;
     filter: drop-shadow(0 10px 12px rgba(120, 127, 23, .25));
-}
-
-@media (max-width: 600px) {
-    .sv-head svg {
-        display: none;
-    }
 }
