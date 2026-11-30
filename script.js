@@ -10,9 +10,3 @@ function updateTime() {
 
 updateTime();
 setInterval(updateTime, 60000);
-
-fetch("nav.html")
-    .then(res => res.text())
-    .then(data => {
-        document.getElementById("navbar").innerHTML = data;
-    });

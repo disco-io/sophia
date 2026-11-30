@@ -1,15 +1,9 @@
 @font-face {
     font-family: 'Optima';
-    src: url('/fonts/Optima-Regular.woff2') format('woff2'),
-        url('/fonts/Optima-Regular.woff') format('woff');
+    src: url('/fonts/Optima-Regular.woff2') format('woff2');
     font-weight: normal;
     font-style: normal;
     font-display: swap;
-}
-
-body {
-    margin: 0;
-    padding-top: 100px;
 }
 
 * {
@@ -19,6 +13,7 @@ body {
 }
 
 body {
+    padding-top: 100px;
     font-family: 'Press Start 2P', monospace;
     background: #f3efdd;
     color: #787f17;
@@ -32,21 +27,6 @@ body {
 #main {
     padding: 20px 60px 90px;
     min-height: 100vh;
-}
-
-.cd-head {
-    margin: 0 0 36px;
-}
-
-.cd-head h1 {
-    margin: 0;
-    padding: 24px 0 0;
-    text-align: center;
-    font-family: 'Press Start 2P', monospace;
-    font-weight: normal;
-    font-size: clamp(22px, 3vw, 34px);
-    letter-spacing: 6px;
-    color: #787f17;
 }
 
 .gd {
@@ -314,9 +294,35 @@ body {
     margin-right: .45rem;
 }
 
+body.cd nav a[href="/"] {
+    font-family: 'Press Start 2P', monospace;
+    font-weight: normal;
+}
+
+body.cd nav a:not([href="/"]) {
+    font-family: "Courier New", Courier, monospace;
+    text-transform: lowercase;
+}
+
 @media (max-width: 1100px) {
-    body {
+    body.cd {
         padding-top: 70px;
+    }
+
+    body.cd nav {
+        padding: 12px;
+    }
+
+    body.cd nav a:not([href="/"]) {
+        font-size: 25px;
+    }
+
+    body.cd nav a[href="/thoughts/"] {
+        order: 1;
+    }
+
+    body.cd nav a[href="/recs/"] {
+        order: 2;
     }
 
     #main {
@@ -329,11 +335,6 @@ body {
 }
 
 @media (max-width: 600px) {
-    .cd-head h1 {
-        font-size: 20px;
-        letter-spacing: 4px;
-    }
-
     .project-card {
         padding: 24px 20px 24px;
         border-radius: 200px 200px 10px 10px / 80px 80px 10px 10px;

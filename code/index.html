@@ -11,17 +11,19 @@
         rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
+    <link rel="preload" href="contributions.json" as="fetch" crossorigin>
 
     <link rel="icon" href="../home/favicon.png" type="image/x-icon">
 </head>
 
-<body>
-    <div id="navbar" class="hidden"></div>
+<body class="cd">
+    <div id="navbar" class="hidden" data-home="cd ~"></div>
 
     <div id="main">
 
         <section class="gd" aria-label="GitHub contributions and tech I work with">
             <div id="garden"></div>
+            <script src="garden.js"></script>
         </section>
 
 
@@ -164,17 +166,9 @@
 
         <section class="recs">
             <div class="recs-head">
-                <svg class="rc-curl" viewBox="0 0 150 40" fill="none" stroke="#787f17" stroke-width="1.8"
-                    stroke-linecap="round" aria-hidden="true">
-                    <path d="M0 22 H70 C 96 22, 104 4, 122 8 C 136 12, 134 30, 122 30 C 112 30, 112 18, 120 18" />
-                    <circle cx="140" cy="20" r="3" fill="#c59a3e" stroke="none" />
-                </svg>
+                <svg data-svg="curl" class="rc-curl"></svg>
                 <h2>recommendations</h2>
-                <svg class="rc-curl flip" viewBox="0 0 150 40" fill="none" stroke="#787f17" stroke-width="1.8"
-                    stroke-linecap="round" aria-hidden="true">
-                    <path d="M0 22 H70 C 96 22, 104 4, 122 8 C 136 12, 134 30, 122 30 C 112 30, 112 18, 120 18" />
-                    <circle cx="140" cy="20" r="3" fill="#c59a3e" stroke="none" />
-                </svg>
+                <svg data-svg="curl" class="rc-curl flip"></svg>
             </div>
 
             <div class="recs-grid">
@@ -204,8 +198,7 @@
         </section>
     </div>
 
-    <script src="garden.js"></script>
-    <script src="script.js"></script>
+    <script src="/assets/site.js"></script>
 
 </body>
 

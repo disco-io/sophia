@@ -24,12 +24,11 @@
     const name = box.querySelector(".wl-name");
     const eq = box.querySelector(".wl-eq");
 
-    const kinds = ["hyperboloid", "hyperbolic paraboloid", "helicoid"];
+    const kinds = ["hyperboloid", "hyperbolic paraboloid"];
     const kind = kinds[Math.floor(Math.random() * kinds.length)];
     const eqs = {
         "hyperboloid": ["hyperboloid of one sheet", "x²/a² + y²/a² − z²/c² = 1"],
-        "hyperbolic paraboloid": ["hyperbolic paraboloid", "z = xy / c"],
-        "helicoid": ["helicoid", "r(u,v) = (u cos v, u sin v, cv)"]
+        "hyperbolic paraboloid": ["hyperbolic paraboloid", "z = xy / c"]
     };
     name.textContent = eqs[kind][0];
     eq.textContent = eqs[kind][1];
@@ -78,20 +77,13 @@
                     out.push({ f, a: [Math.cos(a), Math.sin(a), 1.15], b: [Math.cos(b), Math.sin(b), -1.15] });
                 }
             }
-        } else if (k === "hyperbolic paraboloid") {
+        } else {
             for (let f = 0; f < 2; f++) {
                 for (let i = 0; i < n; i++) {
                     const u = -1 + 2 * i / (n - 1);
                     const pt = s => (f ? [u, s, u * s * 0.9] : [s, u, s * u * 0.9]);
                     out.push({ f, a: pt(-1), b: pt(1) });
                 }
-            }
-        } else {
-            for (let i = 0; i < 2 * n; i++) {
-                const th = -2 * Math.PI + 4 * Math.PI * i / (2 * n - 1);
-                const z = th / (2 * Math.PI) * 0.95;
-                const c = Math.cos(th) * 1.05, s = Math.sin(th) * 1.05;
-                out.push({ f: i % 2, a: [-c, -s, z], b: [c, s, z] });
             }
         }
         return out;

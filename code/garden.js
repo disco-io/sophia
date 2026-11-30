@@ -12,14 +12,14 @@
     const GLASS = ["#eef1e2", "#cfe0ad", "#a8c77f", "#7ea85c", "#557f3c"];
     const W = 1200, CELL = 20;
 
-    fetch("contributions.json", { cache: "no-store" })
-        .then(res => res.json())
-        .then(render)
-        .catch(() => render(null));
+    root.innerHTML = windowSvg(null) + vinesSvg() + list();
 
-    function render(data) {
-        root.innerHTML = (data ? windowSvg(data) : "") + vinesSvg() + list();
-    }
+    fetch("contributions.json")
+        .then(res => res.json())
+        .then(data => {
+            root.querySelector(".gd-window").outerHTML = windowSvg(data);
+        })
+        .catch(() => root.querySelector(".gd-window").remove());
 
     function bin(s) {
         return [...s].map(c => c.charCodeAt(0).toString(2).padStart(8, "0")).join(" ");
@@ -30,11 +30,11 @@
     }
 
     function windowSvg(data) {
-        const levels = data.levels;
-        const cols = Math.ceil(levels.length / 7);
+        const levels = data ? data.levels : "";
+        const cols = data ? Math.ceil(levels.length / 7) : 53;
         const gw = cols * CELL, gh = 7 * CELL;
         const GX = Math.round((W - gw) / 2), GY = 64;
-        const start = new Date(data.start + "T00:00:00");
+        const start = new Date(data ? data.start + "T00:00:00" : Date.now());
         const fmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" });
         let panes = "", months = "", last = -1;
 
@@ -59,10 +59,10 @@
         const legend = GLASS.map((c, i) =>
             `<rect x="${1040 + i * 16}" y="14" width="12" height="12" rx="2" fill="${c}" stroke="#4a4520" stroke-width="1.2"/>`).join("");
 
-        return `<svg class="gd-window" viewBox="0 0 ${W} ${fy1 + 8}" role="img" aria-label="${data.total} contributions in the last year, shown as a green stained glass window">
+        return `<svg class="gd-window" viewBox="0 0 ${W} ${fy1 + 8}" role="img" aria-label="${data ? data.total + " contributions in the last year, shown as a green stained glass window" : "Loading contributions"}">
 <defs><linearGradient id="gd-sweep" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fffbe8" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <clipPath id="gd-clip"><rect x="${GX}" y="${GY}" width="${gw}" height="${gh}"/></clipPath></defs>
-<text x="${GX - 4}" y="24" font-size="13" fill="#787f17">${data.total} contributions in the last year</text>
+<text x="${GX - 4}" y="24" font-size="13" fill="#787f17">${data ? data.total + " contributions in the last year" : ""}</text>
 <text x="1030" y="24" font-size="11" text-anchor="end" fill="#a3a66a">less</text>${legend}<text x="1124" y="24" font-size="11" fill="#a3a66a">more</text>
 <g fill="#8a8f4a">${months}</g>
 <rect x="${fx0}" y="${fy0}" width="${gw + 20}" height="${gh + 12}" rx="6" fill="#4a4520"/>

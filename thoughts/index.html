@@ -14,24 +14,19 @@
     <div id="navbar"></div>
 
     <div id="content">
-        <section class="nv-banner">
-            <svg viewBox="0 0 150 40" fill="none" stroke="#787f17" stroke-width="1.8" stroke-linecap="round"
-                aria-hidden="true">
-                <path d="M0 22 H70 C 96 22, 104 4, 122 8 C 136 12, 134 30, 122 30 C 112 30, 112 18, 120 18" />
-                <circle cx="140" cy="20" r="3" fill="#c59a3e" stroke="none" />
-            </svg>
+        <section class="nv-banner spiral">
+            <span class="tg-mini start" aria-hidden="true"></span>
+            <svg data-svg="curl" class="curl"></svg>
             <h1>Thoughts</h1>
-            <svg class="flip" viewBox="0 0 150 40" fill="none" stroke="#787f17" stroke-width="1.8"
-                stroke-linecap="round" aria-hidden="true">
-                <path d="M0 22 H70 C 96 22, 104 4, 122 8 C 136 12, 134 30, 122 30 C 112 30, 112 18, 120 18" />
-                <circle cx="140" cy="20" r="3" fill="#c59a3e" stroke="none" />
-            </svg>
+            <svg data-svg="curl" class="curl flip"></svg>
+            <span class="tg-mini end" aria-hidden="true"></span>
         </section>
 
         <div id="blog"></div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="/assets/site.js"></script>
     <script src="script.js"></script>
 </body>
 
