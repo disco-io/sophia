@@ -1,3 +1,14 @@
+# ▷ haiku 7 & 8
+*December 9, 2026*
+<p class="tg-left">
+Tiny postal stamps<br>
+Riding trains through sleeping towns<br>
+Endeavoring home<br>
+Nestled in the folds<br>
+Treasured wishes never penned<br>
+Ending sincerely
+</p>
+
 # ▷ Nouveau Concept
 *November 18, 2026*
 By the late 19th century, the Industrial Revolution had made it possible to mass-produce, and factories churned out cheap copies of old styles and everything started to look generic. Many artists found it soulless. Art Nouveau was born in response, but instead of rejecting the machine, it took iron, glass, and steel and gave them a revitalizing touch of human creativity and natural beauty. Railings curled into vines, lamps opened like flowers, and every doorknob and window became part of one living design.<br><br>

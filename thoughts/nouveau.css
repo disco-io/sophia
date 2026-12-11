@@ -117,6 +117,11 @@ body.tg {
     line-height: 1.9;
 }
 
+#blog .tg-body .tg-left {
+    text-align: left;
+    line-height: 1.75;
+}
+
 #blog .tg-quote {
     margin: 18px 0;
     padding: 22px 10px 0;
